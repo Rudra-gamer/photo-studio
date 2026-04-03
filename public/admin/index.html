@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Subham Prusty Films</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="login-wrap" id="login-view">
+    <section class="login-card">
+      <p class="eyebrow">Admin Login</p>
+      <h1>Manage categories, videos, and pricing</h1>
+      <form class="form-grid" id="login-form">
+        <label>
+          Admin Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required>
+        </label>
+        <button class="button button-primary" type="submit">Sign In</button>
+      </form>
+      <p class="status-line" id="login-status"></p>
+    </section>
+  </div>
+
+  <div class="page-shell" id="admin-view" hidden>
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1 class="admin-title">Content Admin Panel</h1>
+        <p class="section-copy">All frontend sections now read from the collections managed here.</p>
+      </div>
+      <div class="admin-actions">
+        <a class="button button-secondary" href="/">Open Website</a>
+        <button class="button button-primary" id="logout-button" type="button">Log Out</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="stats-grid"></section>
+
+    <div class="forms-grid">
+      <section class="admin-card">
+        <h2>Category Form</h2>
+        <form class="form-grid" id="category-form">
+          <input type="hidden" name="id">
+          <label>Name<input type="text" name="name" required></label>
+          <label>Slug<input type="text" name="slug" placeholder="wedding"></label>
+          <label>Description<textarea name="description"></textarea></label>
+          <label>Order<input type="number" name="order" value="0"></label>
+          <label class="checkbox"><input type="checkbox" name="active" checked> Active</label>
+          <button class="button button-primary" type="submit">Save Category</button>
+        </form>
+        <p class="status-line" id="category-status"></p>
+      </section>
+
+      <section class="admin-card">
+        <h2>Pricing Form</h2>
+        <form class="form-grid" id="pricing-form">
+          <input type="hidden" name="id">
+          <label>Group Label<input type="text" name="groupLabel" required placeholder="Reels"></label>
+          <label>Group Key<input type="text" name="groupKey" placeholder="reels"></label>
+          <label>Package Type<input type="text" name="packageType" placeholder="Package 01"></label>
+          <label>Title<input type="text" name="title" required></label>
+          <label>Price<input type="text" name="price" required placeholder="₹1,500"></label>
+          <label>Price Note<input type="text" name="priceNote" placeholder="per reel"></label>
+          <label>Features<textarea name="features" placeholder="One feature per line"></textarea></label>
+          <label>Sort Order<input type="number" name="sortOrder" value="0"></label>
+          <label>CTA Label<input type="text" name="ctaLabel" value="Book This"></label>
+          <label class="checkbox"><input type="checkbox" name="featured"> Featured</label>
+          <label class="checkbox"><input type="checkbox" name="active" checked> Active</label>
+          <button class="button button-primary" type="submit">Save Pricing</button>
+        </form>
+        <p class="status-line" id="pricing-status"></p>
+      </section>
+    </div>
+
+    <section class="admin-card" style="margin-top: 18px;">
+      <h2>Video Upload Form</h2>
+      <p class="help-copy">This supports large video files with a 2 GB upload limit in the Node app. For production 4K delivery, move uploads to object storage and a CDN.</p>
+      <form class="form-grid" id="video-form">
+        <input type="hidden" name="id">
+        <label>Title<input type="text" name="title" required></label>
+        <label>Slug<input type="text" name="slug" placeholder="fashion-brand-campaign"></label>
+        <label>Category<select name="category" id="video-category" required></select></label>
+        <label>Description<textarea name="description"></textarea></label>
+        <label>Emoji<input type="text" name="emoji" value="🎬"></label>
+        <label>Duration Label<input type="text" name="durationLabel" placeholder="45 sec reel"></label>
+        <label>Resolution<input type="text" name="resolution" value="4K ready"></label>
+        <label>Poster URL<input type="text" name="posterUrl" placeholder="Optional external image"></label>
+        <label>Media File<input type="file" name="media" accept="video/*,image/*"></label>
+        <label class="checkbox"><input type="checkbox" name="featured"> Featured</label>
+        <label class="checkbox"><input type="checkbox" name="published" checked> Published</label>
+        <button class="button button-primary" type="submit">Save Video</button>
+      </form>
+      <p class="status-line" id="video-status"></p>
+    </section>
+
+    <div class="tables-grid" style="margin-top: 18px;">
+      <section class="admin-card table-wrap">
+        <h2>Categories</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Slug</th>
+              <th>Order</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="categories-table"></tbody>
+        </table>
+      </section>
+
+      <section class="admin-card table-wrap">
+        <h2>Pricing Plans</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Title</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-table"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <section class="admin-card table-wrap" style="margin-top: 18px;">
+      <h2>Videos</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Resolution</th>
+            <th>Featured</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="videos-table"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

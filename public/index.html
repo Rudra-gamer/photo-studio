@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subham Prusty Films</title>
+  <meta name="description" content="Cinematic wedding films, reels, and commercial edits powered by a live content dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SP</span>
+        <span>
+          <strong>Subham Prusty Films</strong>
+          <small>Live portfolio powered by MongoDB Atlas</small>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="#featured">Featured Work</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/admin/">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Fullstack Demo Upgrade</p>
+          <h1>Static portfolio turned into a real content-managed studio website.</h1>
+          <p class="lede">
+            Categories, videos, and pricing now come from the database. The admin panel can add, edit,
+            remove, and upload real media files, including large 4K-ready video assets.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#featured">Browse Live Data</a>
+            <a class="button button-secondary" href="/admin/">Open Admin Panel</a>
+          </div>
+          <div class="hero-notes">
+            <div>
+              <strong id="category-count">0</strong>
+              <span>Active Categories</span>
+            </div>
+            <div>
+              <strong id="video-count">0</strong>
+              <span>Published Videos</span>
+            </div>
+            <div>
+              <strong id="pricing-count">0</strong>
+              <span>Pricing Packages</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="/subham.jpg" alt="Subham Prusty">
+          <div class="hero-card-copy">
+            <p>Studio owner, editor, and content producer</p>
+            <strong>Hinjilicut, Odisha</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="featured">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Featured Videos</p>
+            <h2>Real work loaded from the database</h2>
+          </div>
+          <p class="section-copy">The cards below are rendered from MongoDB data, not hardcoded HTML.</p>
+        </div>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="section" id="gallery">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Content Library</p>
+            <h2>Filter videos by category</h2>
+          </div>
+          <p class="section-copy">When the admin adds a category or video, the website updates from API data.</p>
+        </div>
+        <div class="filter-row" id="category-filters"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </section>
+
+      <section class="section" id="pricing">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Pricing Data</p>
+            <h2>Packages managed from admin</h2>
+          </div>
+          <p class="section-copy">Tabs and cards are generated from stored pricing groups and plans.</p>
+        </div>
+        <div class="pricing-tabs" id="pricing-tabs"></div>
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="media-dialog" class="media-dialog">
+    <button class="dialog-close" id="dialog-close" type="button">Close</button>
+    <div id="dialog-body"></div>
+  </dialog>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
